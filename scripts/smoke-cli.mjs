@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -7,9 +7,14 @@ function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
-    shell: process.platform === 'win32',
+    // npm is a .cmd shim on Windows and needs a shell. Node itself does not:
+    // shell quoting would strip arguments such as `node -e` scripts.
+    shell: command === 'npm' && process.platform === 'win32',
     ...options,
   });
+  if (result.error) {
+    throw new Error(`${command} ${args.join(' ')} failed: ${result.error.message}`);
+  }
   if (result.status !== 0) {
     throw new Error(
       `${command} ${args.join(' ')} failed (${result.status}): ${result.stderr || result.stdout}`,
@@ -20,10 +25,10 @@ function run(command, args, options = {}) {
 
 run('npm', ['pack', '--ignore-scripts']);
 
-const packName = run('node', [
-  '-e',
-  "const fs=require('fs'); const file=fs.readdirSync('.').find((name)=>name.endsWith('.tgz')); if(!file){process.exit(1)}; process.stdout.write(file);",
-]).trim();
+const packName = readdirSync('.').find((name) => name.endsWith('.tgz'));
+if (!packName) {
+  throw new Error('npm pack did not produce a .tgz archive');
+}
 
 const workdir = mkdtempSync(join(tmpdir(), 'task-smoke-'));
 try {
