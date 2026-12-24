@@ -1,0 +1,10 @@
+.git
+.github
+coverage
+docs
+node_modules
+site
+tests
+*.md
+.env
+.env.*

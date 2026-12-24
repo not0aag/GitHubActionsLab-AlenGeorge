@@ -1,17 +1,31 @@
-# Ignore OS files
+# OS
 .DS_Store
 Thumbs.db
 
-# Ignore IDE files
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# Ignore temporary files
+# Temporary files
 *.tmp
 *.log
 
-# Ignore node_modules if any
+# Node
 node_modules/
+dist/
+coverage/
+*.tgz
+
+# Local task data and secrets
+.task-tracker/
+.env
+.env.*
+!.env.example
+
+# Test leftovers
+ubuntu-test.txt
+windows-test.txt
+macos-test.txt

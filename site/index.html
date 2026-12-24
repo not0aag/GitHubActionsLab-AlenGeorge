@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Tracker CI/CD Reference</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">GitHub Actions showcase</p>
+      <h1>Task Tracker CI/CD Reference</h1>
+      <p class="lede">
+        A TypeScript task tracker with a CLI, automated tests, and production-style
+        GitHub Actions pipelines for linting, multi-platform testing, security, and
+        releases.
+      </p>
+      <section>
+        <h2>Pipeline</h2>
+        <ol class="pipeline">
+          <li>Lint</li>
+          <li>Build</li>
+          <li>Test on Ubuntu, Windows, and macOS</li>
+          <li>Coverage gate</li>
+          <li>Package and smoke-test</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Try the CLI</h2>
+        <pre><code>npm ci
+npm run build
+node dist/cli/index.js add "Ship the matrix" --priority high --tag ci
+node dist/cli/index.js list
+node dist/cli/index.js stats</code></pre>
+      </section>
+      <section>
+        <h2>Repository docs</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/not0aag/GitHubActionsLab-AlenGeorge"
+              >Source repository</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/not0aag/GitHubActionsLab-AlenGeorge/blob/main/docs/workflows.md"
+              >Workflow guide</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/not0aag/GitHubActionsLab-AlenGeorge/blob/main/docs/env-and-secrets.md"
+              >Environment variables and secrets</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
