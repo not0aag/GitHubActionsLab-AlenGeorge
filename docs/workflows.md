@@ -59,7 +59,7 @@ Two DRY mechanisms are in place:
 
 ## Security automation
 
-`security.yml` fails the build on high-severity `npm audit` findings, reviews dependency diffs on pull requests, and uploads CodeQL results. Dependabot opens weekly npm and GitHub Actions updates.
+`security.yml` fails the build on high-severity `npm audit` findings, reviews dependency diffs on pull requests, and uploads CodeQL results. Dependabot opens weekly npm and GitHub Actions updates. Dependency review needs the repository Dependency graph. If that API is unavailable, the job records a summary and leaves `npm audit` as the active gate.
 
 ## Releases
 
